@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@media (min-width: 768px) and (min-aspect-ratio: 4/3) {
+  .hero-section {
+    min-height: 100svh;
+  }
+
+  .hero-section-content {
+    min-height: 100svh;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    padding-block: 0;
+  }
+
+  .hero-section-copy {
+    max-width: 36rem;
+  }
+
+  .hero-section-title {
+    font-size: clamp(3rem, 5vw, 5.5rem);
+  }
+
+  .hero-section-portrait {
+    position: absolute;
+    top: 0;
+    right: -10vw;
+    bottom: auto;
+    width: 70vw;
+    height: 125svh;
+  }
+}
